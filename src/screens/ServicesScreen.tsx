@@ -1,7 +1,7 @@
-import { useRouter } from 'expo-router'
-import React, { useEffect, useState, useCallback } from 'react'
-import { ActivityIndicator, FlatList, StyleSheet, View, Text, TouchableOpacity, RefreshControl } from 'react-native'
 import { Feather } from '@expo/vector-icons'
+import { useRouter } from 'expo-router'
+import React, { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import Header from '../components/Header'
 import { supabase } from '../lib/supabaseClient'
 
@@ -100,9 +100,12 @@ const styles = StyleSheet.create({
   serviceTitle: { color: '#fff', fontWeight: '800', fontSize: 16 },
   bookBtn: { backgroundColor: '#f5c84a', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10 },
   bookBtnText: { color: '#000', fontWeight: '800' },
+  bookPill: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f5c84a', paddingVertical: 8, paddingHorizontal: 10, borderRadius: 12 },
+  bookPillText: { color: '#000', fontWeight: '800', marginLeft: 8 },
   description: { color: '#ddd', marginTop: 8 },
   metaRow: { flexDirection: 'row', marginTop: 10, alignItems: 'center' },
   meta: { color: '#aaa', marginRight: 8 },
+  metaItem: { flexDirection: 'row', alignItems: 'center', marginRight: 12 },
   retry: { marginTop: 12, backgroundColor: '#111', paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, borderWidth: 1, borderColor: '#222' },
   retryText: { color: '#f5c84a', fontWeight: '700' },
   errorText: { color: '#ff5a5f' },

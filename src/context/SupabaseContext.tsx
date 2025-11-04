@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import supabase from '../lib/supabaseClient'
+import { supabase } from '../lib/supabaseClient'
 
 type UserProfile = any
 
@@ -9,6 +9,7 @@ type SupabaseContextType = {
   signUp: (email: string, password: string, full_name?: string) => Promise<any>
   signIn: (email: string, password: string) => Promise<any>
   signOut: () => Promise<any>
+  signInWithProvider: (provider: string) => Promise<any>
   fetchServices: () => Promise<any>
   createBooking: (booking: { service_id: string; date: string; time_slot: string }) => Promise<any>
   fetchBookings: () => Promise<any>
@@ -96,6 +97,21 @@ export const SupabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setUser(null)
   }
 
+  const signInWithProvider = async (provider: string) => {
+    try {
+      const redirectTo = process.env.EXPO_PUBLIC_REDIRECT_URI || process.env.SUPABASE_REDIRECT_URI || ''
+      const { data, error } = await supabase.auth.signInWithOAuth({ provider: provider as any, options: { redirectTo } as any } as any)
+      if (error) {
+        console.error('signInWithProvider error:', error)
+        return { error }
+      }
+      return { data }
+    } catch (err) {
+      console.error('signInWithProvider unexpected error:', err)
+      return { error: { message: (err as any).message || String(err) } }
+    }
+  }
+
   const fetchServices = async () => {
     const { data, error } = await supabase.from('services').select('*').order('name')
     return { data, error }
@@ -173,7 +189,7 @@ export const SupabaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   return (
     <SupabaseContext.Provider
-      value={{ user, loading, signUp, signIn, signOut, fetchServices, createBooking, fetchBookings, cancelBooking, isAdmin, addService, updateService, deleteService, sendMagicLink }}
+  value={{ user, loading, signUp, signIn, signOut, signInWithProvider, fetchServices, createBooking, fetchBookings, cancelBooking, isAdmin, addService, updateService, deleteService, sendMagicLink }}
     >
       {children}
     </SupabaseContext.Provider>

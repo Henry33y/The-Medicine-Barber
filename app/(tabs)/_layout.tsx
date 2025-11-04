@@ -32,27 +32,6 @@ export default function TabLayout() {
             tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
           }}
         />
-        <Tabs.Screen
-          name="services"
-          options={{
-            title: 'Services',
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="scissors" color={color} />,
-          }}
-        />
-        <Tabs.Screen
-          name="booking"
-          options={{
-            title: 'Book',
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="calendar" color={color} />,
-          }}
-        />
-        <Tabs.Screen
-          name="my-appointments"
-          options={{
-            title: 'Appointments',
-            tabBarIcon: ({ color }) => <IconSymbol size={28} name="clock" color={color} />,
-          }}
-        />
       </Tabs>
   );
 }

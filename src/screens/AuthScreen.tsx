@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons'
+import { Feather, AntDesign } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import React, { useState } from 'react'
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -7,7 +7,7 @@ import UIButton from '../components/UIButton'
 import { useSupabase } from '../context/SupabaseContext'
 
 const AuthScreen: React.FC = () => {
-  const { signIn, signUp, sendMagicLink } = useSupabase()
+  const { signIn, signUp, sendMagicLink, signInWithProvider } = useSupabase()
   const router = useRouter()
 
   const [email, setEmail] = useState('')
@@ -91,6 +91,20 @@ const AuthScreen: React.FC = () => {
 
           <UIButton title={isRegister ? 'Sign Up' : 'Sign In'} onPress={submit} />
 
+          <TouchableOpacity style={styles.google} onPress={async () => {
+            try {
+              const res = await signInWithProvider('google')
+              if (res?.error) return Alert.alert('Error', res.error.message || 'Google sign-in failed')
+              // For OAuth, Supabase will redirect the browser/app to the provider.
+              // On mobile, ensure your EXPO_PUBLIC_REDIRECT_URI is configured in Supabase.
+            } catch (err: any) {
+              Alert.alert('Error', err.message || String(err))
+            }
+          }}>
+            <AntDesign name="google" size={18} color="#000" />
+            <Text style={styles.googleText}>Continue with Google</Text>
+          </TouchableOpacity>
+
           <View style={styles.footerRow}>
             <Text style={styles.forgot}>Forgot?</Text>
               <TouchableOpacity onPress={async () => {
@@ -132,6 +146,8 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
   forgot: { color: '#888' },
   resend: { color: '#f5c84a', fontWeight: '700' },
+  google: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff', paddingVertical: 10, borderRadius: 10, marginTop: 12 },
+  googleText: { color: '#111', fontWeight: '700', marginLeft: 8 },
 })
 
 export default AuthScreen

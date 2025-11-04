@@ -20,12 +20,12 @@ const BookingScreen: React.FC = () => {
       // If a full service object was passed in params, use it
       if (params?.service) {
         try {
-          const parsed = JSON.parse(params.service)
-          setService(parsed)
-          return
-        } catch (e) {
-          // fallthrough to fetching by id
-        }
+            const parsed = JSON.parse(params.service)
+            setService(parsed)
+            return
+          } catch {
+            // fallthrough to fetching by id
+          }
       }
 
       if (serviceId) {
